@@ -172,4 +172,7 @@ function show(x){pgs.forEach(function(p){p.classList.toggle('show',p.id===x)});w
 show(gid());
 addEventListener('hashchange',function(){var x=gid();if(x===cur)return;if(red){show(x);return}w.className='wipe in';setTimeout(function(){show(x);w.className='wipe out';setTimeout(function(){w.className='wipe'},500)},480)});
 })();
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js');
+ } 
 </script></body></html>
